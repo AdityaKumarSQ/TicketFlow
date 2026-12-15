@@ -1,4 +1,4 @@
-const Joi = require("joi");
+const Joi = require("Joi");
 const ApiError = require("../utils/ApiError");
 
 const validate = (schema) => {

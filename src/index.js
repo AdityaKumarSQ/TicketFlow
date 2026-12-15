@@ -4,7 +4,7 @@ const app = require("./app");
 const connectDB=require("./config/db");
 const logger = require("./config/logger");
 
-const PORT= env.PORT;
+const PORT= env.port;
 const startServer=async()=>{
     try {
       await  connectDB();

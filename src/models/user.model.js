@@ -27,6 +27,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       enum: Object.values(roles),
       default: roles.EMPLOYEE,
+      required:true
     },
     isActive: {
       type: Boolean,
@@ -52,10 +53,11 @@ userSchema.methods.comparePassword= async function(userPassword){
   return await bcrypt.compare(userPassword,this.password);
 }
 
-userSchema.statics.isEmailTaken=async function(email){
- await this.exists({email});
- return!!user;
-}
+userSchema.statics.isEmailTaken = async function (email) {
+    const user = await this.exists({ email });
+
+    return !!user;
+};
 
 
 userSchema.set("toJSON", {
