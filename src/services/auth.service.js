@@ -6,58 +6,56 @@ const roles = require("../constants/roles");
 
 // Generate JWT access token
 const generateToken = (userId) => {
-    return jwt.sign(
-        { sub: userId.toString() },
-        env.jwt.secret,
-        { expiresIn: env.jwt.expiresIn }
-    );
+  return jwt.sign({ sub: userId.toString() }, env.jwt.secret, {
+    expiresIn: env.jwt.expiresIn,
+  });
 };
 
 // Register User
 const registerUser = async ({ name, email, password }) => {
-    const dupEmail = await User.isEmailTaken(email);
+  const dupEmail = await User.isEmailTaken(email);
 
-    if (dupEmail) {
-        throw new ApiError(409, "Email already taken");
-    }
+  if (dupEmail) {
+    throw new ApiError(409, "Email already taken");
+  }
 
-    const user = await User.create({
-        name,
-        email,
-        password,
-        role: roles.EMPLOYEE,
-    });
+  const user = await User.create({
+    name,
+    email,
+    password,
+    role: roles.EMPLOYEE,
+  });
 
-    return user.toJSON();
+  return user.toJSON();
 };
 
 // Login User
 const loginUser = async ({ email, password }) => {
-    const user = await User.findOne({ email }).select("+password");
+  const user = await User.findOne({ email }).select("+password");
 
-    if (!user) {
-        throw new ApiError(401, "Invalid email or password");
-    }
+  if (!user) {
+    throw new ApiError(401, "Invalid email or password");
+  }
 
-    const isMatch = await user.comparePassword(password);
+  const isMatch = await user.comparePassword(password);
 
-    if (!isMatch) {
-        throw new ApiError(401, "Invalid email or password");
-    }
+  if (!isMatch) {
+    throw new ApiError(401, "Invalid email or password");
+  }
 
-    if (!user.isActive) {
-        throw new ApiError(403, "Account is inactive");
-    }
+  if (!user.isActive) {
+    throw new ApiError(403, "Account is inactive");
+  }
 
-    const token = generateToken(user._id);
+  const token = generateToken(user._id);
 
-    return {
-        user: user.toJSON(),
-        accessToken: token,
-    };
+  return {
+    user: user.toJSON(),
+    accessToken: token,
+  };
 };
 
 module.exports = {
-    registerUser,
-    loginUser,
+  registerUser,
+  loginUser,
 };

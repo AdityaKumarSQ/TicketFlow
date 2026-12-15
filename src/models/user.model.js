@@ -42,28 +42,28 @@ const userSchema = new mongoose.Schema(
   },
 );
 
-
+//save password while Signup
 userSchema.pre("save",async function(){
     if(!this.isModified("password"))return;
     this.password=await bcrypt.hash(this.password,12);
 })
 
-
+//compare password for login
 userSchema.methods.comparePassword= async function(userPassword){
   return await bcrypt.compare(userPassword,this.password);
 }
-
+//emails exist or not 
 userSchema.statics.isEmailTaken = async function (email) {
     const user = await this.exists({ email });
 
     return !!user;
 };
 
-
+//Configure Mongoose's `toJSON` serialization behavior for the User schema.
 userSchema.set("toJSON", {
     transform: (doc, ret) => {
-        delete ret.password;
-        delete ret.__v;
+        delete ret.password;// Remove the hashed password to prevent exposing credentials
+        delete ret.__v;   // Remove Mongoose's internal version key
         return ret;
     },
 });

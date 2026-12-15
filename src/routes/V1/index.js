@@ -1,6 +1,7 @@
 const express=require("express");
-// const authRoute=require("../V1/auth.route");
+
 const authRoute = require("./auth.route");
+const userRoute=require("./user.route")
 const ApiResponse=require("../../utils/ApiResponse");
 const router=express.Router();
 
@@ -11,6 +12,7 @@ router.get("/health",(req,res)=>{
 );
 })
 router.use("/auth",authRoute);
+router.use("/users", userRoute);
 
 module.exports=router;
 
